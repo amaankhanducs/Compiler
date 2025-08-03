@@ -1,0 +1,13 @@
+{
+  "name": "UserManagementService",
+  "dslCode": "service UserManagementService {\n  entity User {\n    id: Long primary\n    name: String required\n    email: String unique\n    age: Integer\n    createdAt: DateTime default=now()\n    status: String default='ACTIVE'\n  }\n  \n  endpoint /users {\n    method: GET\n    response: List<User>\n    description: 'Get all users'\n  }\n  \n  endpoint /users/{id} {\n    method: GET\n    response: User\n    description: 'Get user by ID'\n  }\n  \n  endpoint /users {\n    method: POST\n    request: User\n    response: User\n    description: 'Create new user'\n  }\n  \n  endpoint /users/{id} {\n    method: PUT\n    request: User\n    response: User\n    description: 'Update user'\n  }\n  \n  endpoint /users/{id} {\n    method: DELETE\n    response: String\n    description: 'Delete user'\n  }\n}",
+  "createdBy": "admin",
+  "environment": "development",
+  "enableHotSwap": true,
+  "deploymentConfig": {
+    "strategy": "ROLLING",
+    "replicas": 2,
+    "environment": "development",
+    "enableABTesting": false
+  }
+}

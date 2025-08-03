@@ -1,0 +1,1 @@
+{"dslCode": "service UserManagementService { entity User { id: Long primary name: String required email: String unique } endpoint /users { method: GET response: List<User> } }"}
